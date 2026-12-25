@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Daftar Harga &amp; Stok — Grand HGN</title>
+  <meta name="description" content="Aplikasi Daftar Harga, Cek Stok, Scan Barcode & Stock Opname Grand HGN" />
+  <meta name="theme-color" content="#0B1B43" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Harga HGN" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #091638;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Splash langsung saat dibuka dari Ikon Layar Utama (Mode Aplikasi) */
+    .launch-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(249, 115, 22, 0.24), transparent 44%),
+        radial-gradient(circle at 18% 84%, rgba(56, 189, 248, 0.20), transparent 46%),
+        linear-gradient(145deg, #091638 0%, #0F2559 55%, #16377F 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .splash-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      box-shadow: 0 14px 32px -6px rgba(234, 88, 12, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .splash-spinner {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 3px solid rgba(255, 255, 255, 0.22);
+      border-top-color: #FB923C;
+      animation: spin 0.8s linear infinite;
+      margin-top: 6px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .splash-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .splash-sub {
+      font-size: 12.5px;
+      color: rgba(219, 234, 254, 0.88);
+    }
+
+    .splash-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-splash-open {
+      text-decoration: none;
+      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 11px 22px;
+      border-radius: 14px;
+      box-shadow: 0 10px 22px -8px rgba(234, 88, 12, 0.55);
+    }
+
+    .btn-splash-portal {
+      color: rgba(219, 234, 254, 0.78);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Mode Portal / Halaman Pasang Aplikasi */
+    .page-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #F8FAFC;
+    }
+
+    @media (min-width: 540px) {
+      body {
+        background:
+          radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.18), transparent 45%),
+          radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.16), transparent 45%),
+          linear-gradient(145deg, #07112B 0%, #0F2559 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 16px;
+      }
+      .page-shell {
+        min-height: auto;
+        width: 100%;
+        max-width: 410px;
+        border-radius: 34px;
+        overflow: hidden;
+        box-shadow: 0 28px 65px -16px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    .hgn-hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.24), transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(56, 189, 248, 0.18), transparent 48%),
+        linear-gradient(145deg, #091638 0%, #0F2559 55%, #16377F 100%);
+      color: #FFFFFF;
+      padding: calc(env(safe-area-inset-top, 0px) + 36px) 24px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo-img {
+      display: none;
+      height: 64px;
+      width: auto;
+      max-width: 250px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      margin-bottom: 4px;
+    }
+
+    .brand-logo-svg {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      text-align: left;
+      line-height: 1.05;
+    }
+
+    .brand-title {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .brand-orange { color: #FB923C; }
+    .brand-emerald { color: #34D399; }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(219, 234, 254, 0.9);
+      margin-top: 3px;
+    }
+
+    .status-pill {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      color: #DBEAFE;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #FB923C;
+      box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.25);
+    }
+
+    .sheet {
+      flex: 1;
+      margin-top: -24px;
+      position: relative;
+      z-index: 10;
+      border-radius: 28px 28px 0 0;
+      background: #F8FAFC;
+      padding: 24px 20px calc(env(safe-area-inset-bottom, 0px) + 26px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+    }
+
+    .section-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #C2410C;
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .app-card {
+      text-decoration: none;
+      color: inherit;
+      background: #FFFFFF;
+      border: 1.5px solid #FED7AA;
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 26px -12px rgba(234, 88, 12, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-1px);
+      border-color: #F97316;
+      box-shadow: 0 14px 30px -12px rgba(234, 88, 12, 0.30);
+    }
+
+    .app-card:active {
+      transform: scale(0.985);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      box-shadow: 0 10px 20px -5px rgba(234, 88, 12, 0.40);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.25;
+    }
+
+    .app-desc {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 3px;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .feature-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      background: #F1F5F9;
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .card-cta {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px -6px rgba(234, 88, 12, 0.45);
+    }
+
+    .install-area {
+      margin-top: 2px;
+    }
+
+    .btn-install {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: #0B1B43;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 20px -8px rgba(11, 27, 67, 0.42);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-install:hover { background: #142C68; }
+    .btn-install:active { transform: scale(0.985); }
+
+    .install-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: #64748B;
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    .btn-guide {
+      width: 100%;
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      color: #0B1B43;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .guide-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #FB923C;
+    }
+
+    .guide-box {
+      margin-top: 10px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #0B1B43;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-num.ok { background: #059669; }
+
+    .toast {
+      margin-bottom: 14px;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .footer {
+      margin-top: auto;
+      padding-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: #94A3B8;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- SPLASH OTOMATIS SAAT DIBUKA DARI IKON LAYAR UTAMA (LANGSUNG MASUK DAFTAR HARGA) -->
+  <div id="launch-splash" class="launch-splash hidden">
+    <div class="splash-badge" aria-hidden="true">
+      <svg width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
+      </svg>
+    </div>
+    <div class="splash-title">Daftar Harga Grand HGN</div>
+    <div class="splash-sub">Membuka katalog harga &amp; stok...</div>
+    <div class="splash-spinner" aria-hidden="true"></div>
+    <div class="splash-actions">
+      <a id="splash-open-btn" href="https://script.google.com/macros/s/AKfycbyzPHoJoLgWrhMF-t-IolTYEVSC75qYzbIJCt9EoO9xlCupDDGtdlcUudF7cTCen9jh/exec" class="btn-splash-open">Buka Sekarang</a>
+      <a href="./?portal=1" class="btn-splash-portal">Kembali ke Halaman Portal</a>
+    </div>
+  </div>
+
+  <!-- HALAMAN PORTAL KHUSUS DAFTAR HARGA & PASANG APLIKASI -->
+  <div id="portal-shell" class="page-shell">
+
+    <header class="hgn-hero">
+      <div id="portal-toast" class="toast hidden"></div>
+
+      <div class="brand-wrap">
+        <img
+          id="brand-logo-img"
+          class="brand-logo-img"
+          src="https://lh3.googleusercontent.com/d/10ypY9l9L7XUjOyFn9S7ULcjU-LKwONLW=w480"
+          alt="Logo Grand HGN"
+        />
+
+        <div id="brand-logo-svg" class="brand-logo-svg">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+              <path d="M6 16.5L18 7L30 16.5" stroke="#FB923C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.5 16V27.5H26.5V16" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14.5 27.5V20.5H21.5V27.5" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-wordmark">
+            <div class="brand-title">Grand <span class="brand-orange">H</span>G<span class="brand-emerald">N</span></div>
+            <div class="brand-sub">Daftar Harga &amp; Stok</div>
+          </div>
+        </div>
+
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="live-meta">Katalog Aktif • --:-- WITA</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="sheet">
+      <div class="section-head">
+        <span class="section-label">Aplikasi Katalog</span>
+        <span class="section-badge">Khusus Daftar Harga</span>
+      </div>
+
+      <!-- KARTU TUNGGAL: DAFTAR HARGA & STOK -->
+      <a
+        id="link-harga"
+        href="https://script.google.com/macros/s/AKfycbyzPHoJoLgWrhMF-t-IolTYEVSC75qYzbIJCt9EoO9xlCupDDGtdlcUudF7cTCen9jh/exec"
+        class="app-card"
+      >
+        <div class="app-card-top">
+          <div class="app-icon" aria-hidden="true">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
+            </svg>
+          </div>
+          <div class="app-meta">
+            <div class="app-title">Daftar Harga &amp; Stok</div>
+            <div class="app-desc">Katalog harga satuan, grosir &amp; ketersediaan</div>
+          </div>
+        </div>
+
+        <div class="feature-pills">
+          <span class="feature-pill">🏷️ Cek Harga</span>
+          <span class="feature-pill">📷 Scan Barcode</span>
+          <span class="feature-pill">📦 Stok &amp; SO</span>
+        </div>
+
+        <div class="card-cta">
+          <span>Buka Daftar Harga Sekarang</span>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </div>
+      </a>
+
+      <!-- BAGIAN PASANG DI LAYAR UTAMA -->
+      <div id="install-section" class="install-area">
+
+        <!-- Android / Desktop Chrome -->
+        <div id="install-android">
+          <button type="button" id="btn-install-app" class="btn-install">
+            <svg width="17" height="17" fill="none" stroke="#FB923C" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Pasang Aplikasi Harga HGN di HP</span>
+          </button>
+          <div class="install-hint">Setelah terpasang, ketuk ikon <strong>Harga HGN</strong> di layar utama untuk langsung masuk ke Daftar Harga.</div>
+          <div id="android-manual-guide" class="guide-box hidden">
+            <div class="guide-step"><span class="step-num">1</span><span>Ketuk ikon titik tiga (<strong>⋮</strong>) di kanan atas Chrome</span></div>
+            <div class="guide-step"><span class="step-num">2</span><span>Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong></span></div>
+            <div class="guide-step"><span class="step-num ok">3</span><span>Ketuk <strong>Tambahkan / Instal</strong> — ikon <strong>Harga HGN</strong> langsung muncul</span></div>
+          </div>
+        </div>
+
+        <!-- iPhone / iPad Safari -->
+        <div id="install-ios" class="hidden">
+          <button type="button" id="btn-ios-toggle" class="btn-guide">
+            <span class="guide-title-wrap">
+              <span class="guide-dot"></span>
+              <span>Cara Pasang di Layar Utama iPhone</span>
+            </span>
+            <span id="ios-arrow">▾</span>
+          </button>
+          <div id="ios-steps" class="guide-box">
+            <div class="guide-step"><span class="step-num">1</span><span>Buka link ini di <strong>Safari</strong>, lalu ketuk ikon <strong>Share (↑)</strong> di bawah</span></div>
+            <div class="guide-step"><span class="step-num">2</span><span>Gulir ke bawah lalu pilih <strong>Tambahkan ke Layar Utama</strong></span></div>
+            <div class="guide-step"><span class="step-num ok">3</span><span>Ketuk <strong>Tambah</strong> — ketuk ikon <strong>Harga HGN</strong> untuk langsung buka Daftar Harga</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="footer">
+        Grand HGN • Aplikasi Daftar Harga &amp; Stok
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const HARGA_BASE_URL = "https://script.google.com/macros/s/AKfycbyzPHoJoLgWrhMF-t-IolTYEVSC75qYzbIJCt9EoO9xlCupDDGtdlcUudF7cTCen9jh/exec";
+
+    // Bangun URL tujuan sambil meneruskan parameter opsional (?pin=... atau ?scan=...)
+    const params = new URLSearchParams(window.location.search);
+    const forward = new URLSearchParams();
+    ["pin", "scan"].forEach(k => {
+      if (params.get(k)) forward.set(k, params.get(k));
+    });
+    const HARGA_URL = forward.toString() ? (HARGA_BASE_URL + "?" + forward.toString()) : HARGA_BASE_URL;
+
+    document.getElementById("link-harga").href = HARGA_URL;
+    document.getElementById("splash-open-btn").href = HARGA_URL;
+
+    // Deteksi OS & Mode Aplikasi Layar Utama (PWA Standalone)
+    const ua = navigator.userAgent || "";
+    const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const forcePortal = params.get("portal") === "1";
+
+    // Jika dibuka dari Ikon Aplikasi di Layar Utama, langsung buka Daftar Harga!
+    if (isStandalone && !forcePortal) {
+      document.getElementById("portal-shell").classList.add("hidden");
+      document.getElementById("launch-splash").classList.remove("hidden");
+      setTimeout(function () {
+        window.location.replace(HARGA_URL);
+      }, 220);
+    }
+
+    // Logo asli Grand HGN (tanpa background hitam, fallback otomatis)
+    (function initLogo() {
+      const img = document.getElementById("brand-logo-img");
+      const svg = document.getElementById("brand-logo-svg");
+      const fallbackUrl = "https://drive.google.com/thumbnail?id=10ypY9l9L7XUjOyFn9S7ULcjU-LKwONLW&sz=w480";
+      let triedFallback = false;
+
+      img.addEventListener("load", function () {
+        if (img.naturalWidth > 10) {
+          img.style.display = "block";
+          svg.style.display = "none";
+        }
+      });
+
+      img.addEventListener("error", function () {
+        if (!triedFallback) {
+          triedFallback = true;
+          img.src = fallbackUrl;
+        } else {
+          img.style.display = "none";
+          svg.style.display = "flex";
+        }
+      });
+
+      if (img.complete && img.naturalWidth > 10) {
+        img.style.display = "block";
+        svg.style.display = "none";
+      }
+    })();
+
+    // Jam & Sapaan WITA Real-time
+    function updateClock() {
+      const now = new Date();
+      try {
+        const h = Number(now.toLocaleTimeString("en-GB", { timeZone: "Asia/Makassar", hour: "2-digit", hour12: false }));
+        const greet = h < 11 ? "Selamat Pagi" : h < 15 ? "Selamat Siang" : h < 18 ? "Selamat Sore" : "Selamat Malam";
+        const t = now.toLocaleTimeString("id-ID", { timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit" });
+        document.getElementById("live-meta").textContent = greet + " • " + t + " WITA";
+      } catch (_) {}
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("portal-toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 4000);
+    }
+
+    const installSection = document.getElementById("install-section");
+    const boxAndroid = document.getElementById("install-android");
+    const boxIos = document.getElementById("install-ios");
+    const androidGuide = document.getElementById("android-manual-guide");
+
+    if (isStandalone) {
+      installSection.classList.add("hidden");
+    } else if (isIos) {
+      boxAndroid.classList.add("hidden");
+      boxIos.classList.remove("hidden");
+    }
+
+    document.getElementById("btn-ios-toggle").addEventListener("click", function () {
+      const steps = document.getElementById("ios-steps");
+      const arrow = document.getElementById("ios-arrow");
+      const hidden = steps.classList.toggle("hidden");
+      arrow.textContent = hidden ? "▾" : "▴";
+    });
+
+    // Tangkap event Install PWA Android Chrome
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferredPrompt = null;
+      installSection.classList.add("hidden");
+      showToast("Aplikasi Harga HGN berhasil dipasang di layar utama!");
+    });
+
+    document.getElementById("btn-install-app").addEventListener("click", async function () {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try {
+          const choice = await deferredPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            showToast("Memasang ikon Harga HGN ke layar utama...");
+          }
+        } catch (_) {}
+        deferredPrompt = null;
+      } else {
+        androidGuide.classList.toggle("hidden");
+      }
+    });
+
+    // Registrasi Service Worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
