@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Daftar Harga &amp; Stok — Grand HGN</title>
   <meta name="description" content="Aplikasi Daftar Harga, Cek Stok, Scan Barcode & Stock Opname Grand HGN" />
-  <meta name="theme-color" content="#0B1B43" />
+  <meta name="theme-color" content="#081433" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -20,7 +20,7 @@
       padding: 0;
       min-height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: #091638;
+      background: #081433;
       color: #0F172A;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
@@ -32,9 +32,9 @@
       inset: 0;
       z-index: 99;
       background:
-        radial-gradient(circle at 82% 18%, rgba(249, 115, 22, 0.24), transparent 44%),
-        radial-gradient(circle at 18% 84%, rgba(56, 189, 248, 0.20), transparent 46%),
-        linear-gradient(145deg, #091638 0%, #0F2559 55%, #16377F 100%);
+        radial-gradient(circle at 84% 16%, rgba(249, 115, 22, 0.22), transparent 44%),
+        radial-gradient(circle at 14% 84%, rgba(239, 68, 68, 0.16), transparent 46%),
+        linear-gradient(155deg, #071230 0%, #0D2256 54%, #14337A 100%);
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
@@ -45,16 +45,27 @@
       gap: 14px;
     }
 
-    .splash-badge {
-      width: 72px;
-      height: 72px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
-      box-shadow: 0 14px 32px -6px rgba(234, 88, 12, 0.5);
-      display: flex;
+    .splash-logo {
+      height: 66px;
+      width: auto;
+      max-width: 260px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+    }
+
+    .splash-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.22);
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      color: #FED7AA;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .splash-spinner {
@@ -64,16 +75,10 @@
       border: 3px solid rgba(255, 255, 255, 0.22);
       border-top-color: #FB923C;
       animation: spin 0.8s linear infinite;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    .splash-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
 
     .splash-sub {
       font-size: 12.5px;
@@ -81,7 +86,7 @@
     }
 
     .splash-actions {
-      margin-top: 10px;
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -90,7 +95,7 @@
 
     .btn-splash-open {
       text-decoration: none;
-      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      background: linear-gradient(135deg, #DC2626 0%, #F97316 100%);
       color: #FFFFFF;
       font-size: 13px;
       font-weight: 800;
@@ -111,15 +116,15 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      background: #F8FAFC;
+      background: #F4F7FB;
     }
 
     @media (min-width: 540px) {
       body {
         background:
           radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.18), transparent 45%),
-          radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.16), transparent 45%),
-          linear-gradient(145deg, #07112B 0%, #0F2559 100%);
+          radial-gradient(circle at 82% 82%, rgba(16, 185, 129, 0.15), transparent 45%),
+          linear-gradient(145deg, #060F28 0%, #0D2256 100%);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -128,84 +133,102 @@
       .page-shell {
         min-height: auto;
         width: 100%;
-        max-width: 410px;
+        max-width: 420px;
         border-radius: 34px;
         overflow: hidden;
-        box-shadow: 0 28px 65px -16px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+        box-shadow: 0 30px 70px -16px rgba(2, 6, 23, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.12);
       }
+    }
+
+    .hgn-accent-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #EF4444 0%, #EF4444 33%, #FFFFFF 33%, #FFFFFF 66%, #10B981 66%, #10B981 100%);
     }
 
     .hgn-hero {
       background:
-        radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.24), transparent 45%),
-        radial-gradient(circle at 12% 88%, rgba(56, 189, 248, 0.18), transparent 48%),
-        linear-gradient(145deg, #091638 0%, #0F2559 55%, #16377F 100%);
+        radial-gradient(circle at 86% 14%, rgba(249, 115, 22, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(239, 68, 68, 0.16), transparent 46%),
+        linear-gradient(155deg, #071230 0%, #0D2256 54%, #14337A 100%);
       color: #FFFFFF;
-      padding: calc(env(safe-area-inset-top, 0px) + 36px) 24px 52px;
+      padding: calc(env(safe-area-inset-top, 0px) + 28px) 24px 52px;
       text-align: center;
       position: relative;
       overflow: hidden;
     }
 
+    .hgn-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
     .brand-wrap {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
-    .brand-logo-img {
-      display: none;
-      height: 64px;
-      width: auto;
-      max-width: 250px;
-      object-fit: contain;
-      mix-blend-mode: screen;
-      margin-bottom: 4px;
-    }
-
-    .brand-logo-svg {
-      display: flex;
+    .brand-kicker {
+      display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FED7AA;
+      margin-bottom: 14px;
     }
 
-    .brand-emblem {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+    .brand-logo-box {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      flex-shrink: 0;
+      padding: 4px 0 6px;
     }
 
-    .brand-wordmark {
-      text-align: left;
-      line-height: 1.05;
+    .brand-logo-img {
+      display: block;
+      height: 74px;
+      width: auto;
+      max-width: 285px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.38));
+    }
+
+    .brand-logo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.08;
     }
 
     .brand-title {
-      font-size: 25px;
+      font-size: 30px;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: #FFFFFF;
     }
 
-    .brand-orange { color: #FB923C; }
-    .brand-emerald { color: #34D399; }
+    .brand-red { color: #F87171; }
+    .brand-green { color: #34D399; }
 
     .brand-sub {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       color: rgba(219, 234, 254, 0.9);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .status-pill {
@@ -213,13 +236,15 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.10);
       border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       font-size: 12px;
       font-weight: 600;
-      color: #DBEAFE;
+      color: #E2EEFF;
     }
 
     .status-dot {
@@ -228,19 +253,21 @@
       border-radius: 999px;
       background: #FB923C;
       box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.25);
+      flex-shrink: 0;
     }
 
     .sheet {
       flex: 1;
-      margin-top: -24px;
+      margin-top: -26px;
       position: relative;
       z-index: 10;
       border-radius: 28px 28px 0 0;
-      background: #F8FAFC;
+      background: #F4F7FB;
       padding: 24px 20px calc(env(safe-area-inset-bottom, 0px) + 26px);
       display: flex;
       flex-direction: column;
       gap: 14px;
+      box-shadow: 0 -8px 24px rgba(7, 18, 48, 0.16);
     }
 
     .section-head {
@@ -251,10 +278,10 @@
     }
 
     .section-label {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: #64748B;
     }
 
@@ -279,11 +306,11 @@
       flex-direction: column;
       gap: 14px;
       box-shadow: 0 10px 26px -12px rgba(234, 88, 12, 0.22);
-      transition: transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .app-card:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       border-color: #F97316;
       box-shadow: 0 14px 30px -12px rgba(234, 88, 12, 0.30);
     }
@@ -302,8 +329,8 @@
       width: 54px;
       height: 54px;
       border-radius: 17px;
-      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
-      box-shadow: 0 10px 20px -5px rgba(234, 88, 12, 0.40);
+      background: linear-gradient(135deg, #DC2626 0%, #F97316 100%);
+      box-shadow: 0 10px 20px -5px rgba(234, 88, 12, 0.42);
       color: #FFFFFF;
       display: flex;
       align-items: center;
@@ -346,9 +373,9 @@
 
     .card-cta {
       width: 100%;
-      padding: 12px 14px;
+      padding: 12.5px 14px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      background: linear-gradient(135deg, #DC2626 0%, #F97316 100%);
       color: #FFFFFF;
       font-size: 13.5px;
       font-weight: 800;
@@ -367,9 +394,9 @@
       width: 100%;
       border: none;
       cursor: pointer;
-      padding: 13px 16px;
+      padding: 13.5px 16px;
       border-radius: 16px;
-      background: #0B1B43;
+      background: linear-gradient(135deg, #091638 0%, #14337A 100%);
       color: #FFFFFF;
       font-size: 13px;
       font-weight: 700;
@@ -378,11 +405,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 20px -8px rgba(11, 27, 67, 0.42);
-      transition: background 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 10px 22px -8px rgba(11, 27, 67, 0.45);
+      transition: filter 0.15s ease, transform 0.15s ease;
     }
 
-    .btn-install:hover { background: #142C68; }
+    .btn-install:hover { filter: brightness(1.1); }
     .btn-install:active { transform: scale(0.985); }
 
     .install-hint {
@@ -396,7 +423,7 @@
     .btn-guide {
       width: 100%;
       cursor: pointer;
-      padding: 12px 16px;
+      padding: 12.5px 16px;
       border-radius: 16px;
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
@@ -420,7 +447,7 @@
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: #FB923C;
+      background: #F97316;
     }
 
     .guide-box {
@@ -475,8 +502,8 @@
       margin-top: auto;
       padding-top: 8px;
       text-align: center;
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 11.5px;
+      font-weight: 600;
       color: #94A3B8;
     }
 
@@ -487,13 +514,8 @@
 
   <!-- SPLASH OTOMATIS SAAT DIBUKA DARI IKON LAYAR UTAMA (LANGSUNG MASUK DAFTAR HARGA) -->
   <div id="launch-splash" class="launch-splash hidden">
-    <div class="splash-badge" aria-hidden="true">
-      <svg width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
-      </svg>
-    </div>
-    <div class="splash-title">Daftar Harga Grand HGN</div>
+    <img src="./logo-hgn.png" alt="Logo Grand HGN" class="splash-logo" />
+    <div class="splash-pill">Daftar Harga &amp; Stok</div>
     <div class="splash-sub">Membuka katalog harga &amp; stok...</div>
     <div class="splash-spinner" aria-hidden="true"></div>
     <div class="splash-actions">
@@ -504,29 +526,24 @@
 
   <!-- HALAMAN PORTAL KHUSUS DAFTAR HARGA & PASANG APLIKASI -->
   <div id="portal-shell" class="page-shell">
+    <div class="hgn-accent-bar" aria-hidden="true"></div>
 
     <header class="hgn-hero">
       <div id="portal-toast" class="toast hidden"></div>
 
       <div class="brand-wrap">
-        <img
-          id="brand-logo-img"
-          class="brand-logo-img"
-          src="https://lh3.googleusercontent.com/d/10ypY9l9L7XUjOyFn9S7ULcjU-LKwONLW=w480"
-          alt="Logo Grand HGN"
-        />
+        <div class="brand-kicker">Aplikasi Daftar Harga</div>
 
-        <div id="brand-logo-svg" class="brand-logo-svg">
-          <div class="brand-emblem" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
-              <path d="M6 16.5L18 7L30 16.5" stroke="#FB923C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M9.5 16V27.5H26.5V16" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M14.5 27.5V20.5H21.5V27.5" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="brand-wordmark">
-            <div class="brand-title">Grand <span class="brand-orange">H</span>G<span class="brand-emerald">N</span></div>
-            <div class="brand-sub">Daftar Harga &amp; Stok</div>
+        <div class="brand-logo-box">
+          <img
+            id="brand-logo-img"
+            class="brand-logo-img"
+            src="./logo-hgn.png"
+            alt="Logo Grand HGN — Sentral Peralatan Rumah Tangga"
+          />
+          <div id="brand-logo-fallback" class="brand-logo-fallback">
+            <div class="brand-title">Grand <span class="brand-red">H</span>G<span class="brand-green">N</span></div>
+            <div class="brand-sub">SENTRAL PERALATAN RUMAH TANGGA</div>
           </div>
         </div>
 
@@ -614,7 +631,7 @@
       </div>
 
       <footer class="footer">
-        Grand HGN • Aplikasi Daftar Harga &amp; Stok
+        Grand HGN • Sentral Peralatan Rumah Tangga
       </footer>
     </main>
   </div>
@@ -648,44 +665,25 @@
       }, 220);
     }
 
-    // Logo asli Grand HGN (tanpa background hitam, fallback otomatis)
+    // Fallback otomatis jika gambar lokal gagal dimuat
     (function initLogo() {
       const img = document.getElementById("brand-logo-img");
-      const svg = document.getElementById("brand-logo-svg");
-      const fallbackUrl = "https://drive.google.com/thumbnail?id=10ypY9l9L7XUjOyFn9S7ULcjU-LKwONLW&sz=w480";
-      let triedFallback = false;
-
-      img.addEventListener("load", function () {
-        if (img.naturalWidth > 10) {
-          img.style.display = "block";
-          svg.style.display = "none";
-        }
-      });
-
+      const fb = document.getElementById("brand-logo-fallback");
       img.addEventListener("error", function () {
-        if (!triedFallback) {
-          triedFallback = true;
-          img.src = fallbackUrl;
-        } else {
-          img.style.display = "none";
-          svg.style.display = "flex";
-        }
+        img.style.display = "none";
+        fb.style.display = "flex";
       });
-
-      if (img.complete && img.naturalWidth > 10) {
-        img.style.display = "block";
-        svg.style.display = "none";
-      }
     })();
 
-    // Jam & Sapaan WITA Real-time
+    // Jam, Hari & Sapaan WITA Real-time
     function updateClock() {
       const now = new Date();
       try {
         const h = Number(now.toLocaleTimeString("en-GB", { timeZone: "Asia/Makassar", hour: "2-digit", hour12: false }));
         const greet = h < 11 ? "Selamat Pagi" : h < 15 ? "Selamat Siang" : h < 18 ? "Selamat Sore" : "Selamat Malam";
+        const d = now.toLocaleDateString("id-ID", { timeZone: "Asia/Makassar", weekday: "short", day: "numeric", month: "short" });
         const t = now.toLocaleTimeString("id-ID", { timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit" });
-        document.getElementById("live-meta").textContent = greet + " • " + t + " WITA";
+        document.getElementById("live-meta").textContent = greet + " • " + d + " • " + t + " WITA";
       } catch (_) {}
     }
     updateClock();

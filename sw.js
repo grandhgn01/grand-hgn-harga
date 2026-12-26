@@ -1,7 +1,8 @@
-const CACHE_NAME = "grand-hgn-harga-v1";
+const CACHE_NAME = "grand-hgn-harga-v2";
 const ASSETS = [
   "./",
   "./index.html",
+  "./logo-hgn.png",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
